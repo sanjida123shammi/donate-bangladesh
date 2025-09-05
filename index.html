@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Web title -->
+        <title>Donate Bangladesh</title>
+
+        <!-- favicon -->
+        <link rel="shortcut icon" href="assets/img/logo.png" type="image/x-icon">
+
+        <!-- daisy UI CDN link -->
+        <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+
+
+        <!-- Theme css file -->
+        <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+    </head>
+
+    <body class="lexend text-[#111111]">
+        <main class="">
+            <!-- Header Section Start -->
+            <header class="bg-[#F9F7F3] pt-8 pb-10">
+                <div class="navbar max-w-[1536px] m-auto">
+                    <div class="navbar-start">
+                        <button class="btn btn-lg btn-accent px-7 text-black font-semibold">Blog</button>
+                    </div>
+
+                    <!-- Logo -->
+                    <div class="navbar-center">
+                        <a class="btn btn-ghost text-xl hover:bg-transparent hover:border-none hover:shadow-none focus-visible:border-none focus-visible:outline-none">
+                            <img src="assets/img/logo.png" alt="Logo image">
+                            <span class="ml-3">Donate Bangladesh</span>
+                        </a>
+                    </div>
+
+                    <!-- Net Balance -->
+                    <div class="navbar-end">
+                        <div class="flex">
+                            <img src="assets/img/coin.png" alt="Coin image">
+                            <p class="ml-3 text-xl text-[#111111]/70 font-medium"><span id="net-balance">55000</span> BDT</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Header Section End -->
+
+
+            <!-- Donation and History Button Section Start -->
+            <section class="my-16">
+                <div class="max-w-[1536px] m-auto flex justify-center gap-5">
+                    <button id="btn-donation" class="btn btn-outline btn-lg btn-accent bg-[#00d3bb] px-7 text-[#111111] font-semibold hover:text-[#111111]">Donation</button>
+                    <button id="btn-history" class="btn btn-outline btn-lg btn-accent px-7 text-[#111111]/70 font-semibold hover:text-[#111111]">History</button>
+                </div>
+            </section>
+            <!-- Donation and History Button Section End -->
+
+
+            <!-- Donation Section Start -->
+            <section id="donation-section" class="mb-20">
+                <div class="max-w-[1536px] m-auto space-y-12">
+                    <!-- First Donation Sector -->
+                    <div class="flex p-10 border border-[#111111]/10 rounded-2xl gap-12">
+                        <!-- Image -->
+                        <img src="assets/img/noakhali.png" alt="Flood in Noakhali" class="w-full">                        
+
+                        <div class="flex flex-col gap-7 justify-center">
+                            <!-- Donation Balance for Noakhali -->
+                            <div class="flex">
+                                <div class="flex bg-[#111111]/5 px-6 py-4 items-center rounded-md">
+                                    <div>
+                                        <img src="assets/img/coin.png" alt="Coin image" class="w-3/4">
+                                    </div>
+                                    <p class="ml-1 text-[#111111]/70 font-medium"><span id="noakhali-balance">0</span> BDT</p>
+                                </div>
+                            </div>
+
+                            <!-- Description of Noakhali's current situation -->
+                            <div class="space-y-4">
+                                <h2 class="text-xl font-bold">Donate for Flood at Noakhali, Bangladesh</h2>
+                                <p class="text-[#111111]/70 font-light leading-relaxed">
+                                    The recent floods in Noakhali have caused significant damage to homes  infrastructure. Your donation will help provide essential supplies and  to those affected by this disaster. Every contribution, big or small, makes  difference. Please join us in supporting the relief efforts and making a positive impact on the lives of those in need.
+                                </p>
+                            </div>
+
+                            <!-- Donation Form -->
+                            <form action="" class="fieldset">
+                                <input id="noa-donation-amount" type="text" class="input w-auto p-6 text-base text-[#111111]/70 font-light focus:outline-none focus:border-[#18181B]/20 focus:shadow-none" placeholder="Write Donation Amount"/>
+                                <button id="btn-noa-donate" class="btn btn-accent btn-lg mt-4 px-7 text-[#111111] font-semibold">Donate Now</button>
+                            </form>
+
+                            <!-- Successful Modal -->
+                            <dialog id="success_modal" class="modal">
+                                <div class="modal-box flex flex-col items-center py-8 rounded-lg">
+                                    <h3 class="pb-5 text-4xl font-bold text-[#111111]/90">Congrats!</h3>
+                                    <img src="assets/img/coin.png" alt="Coin image" class="w-1/12 pb-5">
+                                    <p class="py-4 text-lg text-[#111111]/70">You Have Donated for Humankind</p>
+                                    <p class=" pb-6 text-xl font-bold text-[#111111]/90">Successfully</p>
+                                    <div>
+                                        <form method="dialog" id="close-modal">
+                                            <button id="close-btn" class="btn btn-lg text-base text-[#111111]/80 font-medium">Close Confirmation</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </dialog>
+
+
+                            <!-- Failed Modal -->
+                            <dialog id="failed_modal" class="modal">
+                                <div class="modal-box flex flex-col items-center py-8 rounded-lg">
+                                    <h3 class="pb-5 text-4xl font-bold text-[#111111]/90">Failed!</h3>
+                                    <img src="assets/img/coin.png" alt="Coin image" class="w-1/12 pb-5">
+                                    <p id="fail-message" class="py-4 text-lg text-[#111111]/70"></p>
+                                    <div>
+                                        <form method="dialog" id="close-modal">
+                                            <button id="close-btn" class="btn btn-lg text-base text-[#111111]/80 font-medium">Close Confirmation</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </dialog>
+                        </div>
+                    </div>
+                    <!-- First Donation Sector End -->
+
+
+                    <!-- Second Donation Sector -->
+                    <div class="flex p-10 border border-[#111111]/10 rounded-2xl gap-12">
+                        <!-- Image -->
+                        <img src="assets/img/feni.png" alt="Flood in Feni" class="w-full">                        
+
+                        <div class="flex flex-col gap-7 justify-center">
+                            <!-- Donation Balance for Feni -->
+                            <div class="flex">
+                                <div class="flex bg-[#111111]/5 px-6 py-4 items-center rounded-md">
+                                    <div>
+                                        <img src="assets/img/coin.png" alt="Coin image" class="w-3/4">
+                                    </div>
+                                    <p class="ml-1 text-[#111111]/70 font-medium"><span id="feni-balance">600</span> BDT</p>
+                                </div>
+                            </div>
+
+                            <!-- Description of Feni's current situation -->
+                            <div class="space-y-4">
+                                <h2 class="text-xl font-bold">Donate for Flood Relief in Feni, Bangladesh</h2>
+                                <p class="text-[#111111]/70 font-light leading-relaxed">
+                                    The recent floods in Feni have devastated local communities, leading to severe disruption and loss. Your generous donation will help provide immediate aid, including food, clean water, and medical supplies, to those affected by this calamity. Together, we can offer crucial support and help rebuild lives in the aftermath of this disaster. Every contribution counts towards making a real difference. Please consider donating today to assist those in urgent need.
+                                </p>
+                            </div>
+
+                            <!-- Donation Form -->
+                            <form action="" class="fieldset">
+                                <input id="feni-donation-amount" type="text" class="input w-auto p-6 text-base text-[#111111]/70 font-light focus:outline-none focus:border-[#18181B]/20 focus:shadow-none" placeholder="Write Donation Amount"/>
+                                <button id="btn-feni-donate" class="btn btn-accent btn-lg mt-4 px-7 text-[#111111] font-semibold">Donate Now</button>
+                            </form>
+
+                            <!-- Successful Modal -->
+                            <dialog id="feni_success_modal" class="modal">
+                                <div class="modal-box flex flex-col items-center py-8 rounded-lg">
+                                    <h3 class="pb-5 text-4xl font-bold text-[#111111]/90">Congrats!</h3>
+                                    <img src="assets/img/coin.png" alt="Coin image" class="w-1/12 pb-5">
+                                    <p class="py-4 text-lg text-[#111111]/70">You Have Donated for Humankind</p>
+                                    <p class=" pb-6 text-xl font-bold text-[#111111]/90">Successfully</p>
+                                    <div>
+                                        <form method="dialog" id="close-modal">
+                                            <button id="close-btn-feni-success" class="btn btn-lg text-base text-[#111111]/80 font-medium">Close Confirmation</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </dialog>
+
+
+                            <!-- Failed Modal -->
+                            <dialog id="feni_failed_modal" class="modal">
+                                <div class="modal-box flex flex-col items-center py-8 rounded-lg">
+                                    <h3 class="pb-5 text-4xl font-bold text-[#111111]/90">Failed!</h3>
+                                    <img src="assets/img/coin.png" alt="Coin image" class="w-1/12 pb-5">
+                                    <p id="feni-fail-message" class="py-4 text-lg text-[#111111]/70"></p>
+                                    <div>
+                                        <form method="dialog" id="close-modal">
+                                            <button id="feni-close-btn" class="btn btn-lg text-base text-[#111111]/80 font-medium">Close Confirmation</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </dialog>
+                        </div>
+                    </div>
+                    <!-- Second Donation Sector End -->
+
+
+                    <!-- Third Donation Sector -->
+                    <div class="flex p-10 border border-[#111111]/10 rounded-2xl gap-12">
+                        <!-- Image -->
+                        <img src="assets/img/quota-protest.png" alt="Quota protest" class="w-full">                        
+
+                        <div class="flex flex-col gap-7 justify-center">
+                            <!-- Donation Balance for the Quota protest's injured people -->
+                            <div class="flex">
+                                <div class="flex bg-[#111111]/5 px-6 py-4 items-center rounded-md">
+                                    <div>
+                                        <img src="assets/img/coin.png" alt="Coin image" class="w-3/4">
+                                    </div>
+                                    <p class="ml-1 text-[#111111]/70 font-medium"><span id="quota-balance">2400</span> BDT</p>
+                                </div>
+                            </div>
+
+                            <!-- Description of Quota movement -->
+                            <div class="space-y-4">
+                                <h2 class="text-xl font-bold">Aid for Injured in the Quota Movement</h2>
+                                <p class="text-[#111111]/70 font-light leading-relaxed">
+                                    The recent Quota movement has resulted in numerous injuries and significant hardship for many individuals. Your support is crucial in providing medical assistance, rehabilitation, and necessary supplies to those affected. By contributing, you help ensure that injured individuals receive the care and support they need during this challenging time. Every donation plays a vital role in alleviating their suffering and aiding in their recovery. Please consider making a donation to support these brave individuals in their time of need.
+                                </p>
+                            </div>
+
+                            <!-- Donation Form -->
+                            <form action="" class="fieldset">
+                                <input id="quota-donation-amount" type="text" class="input w-auto p-6 text-base text-[#111111]/70 font-light focus:outline-none focus:border-[#18181B]/20 focus:shadow-none" placeholder="Write Donation Amount"/>
+                                <button id="btn-quota-donate" class="btn btn-accent btn-lg mt-4 px-7 text-[#111111] font-semibold">Donate Now</button>
+                            </form>
+
+                            <!-- Successful Modal -->
+                            <dialog id="quota_success_modal" class="modal">
+                                <div class="modal-box flex flex-col items-center py-8 rounded-lg">
+                                    <h3 class="pb-5 text-4xl font-bold text-[#111111]/90">Congrats!</h3>
+                                    <img src="assets/img/coin.png" alt="Coin image" class="w-1/12 pb-5">
+                                    <p class="py-4 text-lg text-[#111111]/70">You Have Donated for Humankind</p>
+                                    <p class=" pb-6 text-xl font-bold text-[#111111]/90">Successfully</p>
+                                    <div>
+                                        <form method="dialog" id="close-modal">
+                                            <button id="close-btn-quota-success" class="btn btn-lg text-base text-[#111111]/80 font-medium">Close Confirmation</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </dialog>
+
+
+                            <!-- Failed Modal -->
+                            <dialog id="quota_failed_modal" class="modal">
+                                <div class="modal-box flex flex-col items-center py-8 rounded-lg">
+                                    <h3 class="pb-5 text-4xl font-bold text-[#111111]/90">Failed!</h3>
+                                    <img src="assets/img/coin.png" alt="Coin image" class="w-1/12 pb-5">
+                                    <p id="quota-fail-message" class="py-4 text-lg text-[#111111]/70"></p>
+                                    <div>
+                                        <form method="dialog" id="close-modal">
+                                            <button id="quota-close-btn" class="btn btn-lg text-base text-[#111111]/80 font-medium">Close Confirmation</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </dialog>
+                        </div>
+                    </div>
+                    <!-- Third Donation Sector End -->
+                </div>
+            </section>
+            <!-- Donation Section End -->
+
+
+            <!-- History Section Start -->
+            <section id="history-section" class="hidden mb-20">
+                <div id="history-container" class="max-w-[1536px] m-auto space-y-7">
+                    
+                </div>
+            </section>
+            <!-- History Section End -->
+
+
+            <!-- Footer Section Start -->
+            <footer class="bg-[#F9F7F3] h-36"></footer>
+            <!-- Footer Section End -->
+        </main>
+        
+
+
+        <!-- Tailwind CSS -->
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <script src="assets/js/utilities.js"></script>
+        <script src="assets/js/feature.js"></script>
+        <script src="assets/js/donateNoa.js"></script>
+        <script src="assets/js/donateFeni.js"></script>
+        <script src="assets/js/donateAid.js"></script>
+    </body>
+</html>
